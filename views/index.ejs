@@ -1,0 +1,62 @@
+<%- include('./partials/header') %>
+
+<!-- Error Message -->
+<% if(error.length>0){ %>
+<div
+  class="fixed top-6 left-1/2 -translate-x-1/2 px-6 py-3 rounded-xl bg-gradient-to-r from-red-500 to-pink-600 shadow-lg animate-bounce">
+  <span class="text-white font-medium tracking-wide">
+    <%= error %>
+  </span>
+</div>
+<% } %>
+
+<!-- Wrapper -->
+<div class="w-full h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100">
+  <div class="w-[90%] md:w-[80%] lg:w-[70%] h-[80%] bg-white/70 backdrop-blur-xl rounded-3xl shadow-2xl flex overflow-hidden">
+
+    <!-- Left: Register -->
+    <div class="w-1/2 flex items-center justify-center bg-gradient-to-br from-blue-400 to-indigo-500 text-white relative">
+      <div class="absolute inset-0 bg-black/20 rounded-3xl"></div>
+      <div class="relative z-10 px-12">
+        <h3 class="text-4xl font-bold mb-2">Welcome to <span class="text-yellow-300">Scatch</span></h3>
+        <h4 class="text-lg mb-6 opacity-90">Create your account</h4>
+        <form autocomplete="off" action="/users/register" method="post" class="space-y-4">
+          <input
+            class="w-full px-4 py-3 rounded-lg bg-white/90 text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-yellow-300 outline-none"
+            type="text" placeholder="Full Name" name="fullname">
+          <input
+            class="w-full px-4 py-3 rounded-lg bg-white/90 text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-yellow-300 outline-none"
+            type="email" placeholder="Email" name="email">
+          <input
+            class="w-full px-4 py-3 rounded-lg bg-white/90 text-gray-800 placeholder-gray-400 focus:ring-2 focus:ring-yellow-300 outline-none"
+            type="password" placeholder="Password" name="password">
+          <button
+            class="w-full py-3 rounded-xl bg-gradient-to-r from-yellow-400 to-yellow-500 text-gray-900 font-semibold hover:scale-[1.02] active:scale-95 transition">
+            Create My Account
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Right: Login -->
+    <div class="w-1/2 flex items-center justify-center px-12">
+      <div class="w-full max-w-sm">
+        <h4 class="text-2xl font-bold text-gray-800 mb-5">Login to your account</h4>
+        <form autocomplete="off" action="/users/login" method="post" class="space-y-4">
+          <input
+            class="w-full px-4 py-3 rounded-lg bg-gray-100 border border-gray-200 focus:ring-2 focus:ring-blue-400 outline-none"
+            type="email" placeholder="Email" name="email">
+          <input
+            class="w-full px-4 py-3 rounded-lg bg-gray-100 border border-gray-200 focus:ring-2 focus:ring-blue-400 outline-none"
+            type="password" placeholder="Password" name="password">
+          <button
+            class="w-full py-3 rounded-xl bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-semibold hover:scale-[1.02] active:scale-95 transition">
+            Login
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('./partials/footer') %>
